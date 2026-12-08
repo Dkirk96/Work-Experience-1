@@ -181,14 +181,25 @@ img {
   padding: 0;
 }
 
+.site-header nav {
+  margin-left: auto;
+}
+
 .nav-links a {
   color: var(--ink);
   text-decoration: none;
+  font-weight: 600;
 }
 
 .nav-links a:hover,
 .nav-links a[aria-current='page'] {
   color: var(--orange-dark);
+}
+
+.nav-links a:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 4px;
+  border-radius: 2px;
 }
 
 .site-header--home {
@@ -228,6 +239,11 @@ img {
   white-space: nowrap;
 }
 
+.site-header--home .nav-links a:not(.btn):hover,
+.site-header--home .nav-links a[aria-current='page']:not(.btn) {
+  color: var(--orange);
+}
+
 .site-header--home .nav-links li:last-child {
   flex-shrink: 0;
 }
@@ -246,13 +262,16 @@ img {
 }
 
 .hero-inner {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(320px, 0.92fr);
   align-items: center;
   gap: 56px;
 }
 
 .hero-text {
-  flex: 1;
+  min-width: 0;
+  position: relative;
+  z-index: 2;
 }
 
 .hero-text .lead {
@@ -267,17 +286,26 @@ img {
 }
 
 .hero-media {
-  width: 600px;
-  flex-shrink: 0;
+  min-width: 0;
+  width: 100%;
+  position: relative;
+  z-index: 1;
+  margin-left: -24px;
+  padding: 10px 10px 10px 0;
 }
 
 .hero-image {
   width: 100%;
   aspect-ratio: 4 / 3;
   object-fit: cover;
-  border-radius: var(--radius);
+  border: 8px solid var(--cream);
+  border-left-width: 0;
+  border-radius: 18px;
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.28);
   display: block;
 }
+
+
 
 /* Trust strip */
 
@@ -417,17 +445,25 @@ img {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 28px;
+  width: 100%;
+  align-items: stretch;
 }
 
 /* Card grid */
 
 .card-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 28px;
+  width: 100%;
+  align-items: stretch;
 }
 
 .card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  width: 100%;
   background: var(--white);
   border: 1px solid var(--line);
   border-radius: var(--radius);
@@ -436,13 +472,18 @@ img {
 
 .card img {
   display: block;
+  flex: none;
   width: 100%;
+  max-width: 100%;
   aspect-ratio: 16 / 10;
   object-fit: cover;
 }
 
 .card-body {
+  flex: 1;
+  min-width: 0;
   padding: 24px 28px 28px;
+  overflow-wrap: anywhere;
 }
 
 .card-body p {
@@ -764,6 +805,59 @@ img {
     font-size: 30px;
   }
 
+  .hero {
+    padding: 40px 0 64px;
+  }
+
+  .hero-inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+
+  .hero-media {
+    grid-row: 1;
+    width: 100%;
+    max-width: 620px;
+    margin: 0 auto;
+    padding: 0;
+  }
+
+  .hero-image {
+    aspect-ratio: 16 / 10;
+    border: 6px solid var(--cream);
+    border-radius: 16px;
+  }
+
+  .hero-text {
+    grid-row: 2;
+  }
+
+  .site-header .container,
+  .site-header--home .container {
+    flex-wrap: wrap;
+  }
+
+  .site-header nav,
+  .site-header--home nav {
+    width: 100%;
+  }
+
+  .nav-links,
+  .site-header--home .nav-links {
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 8px 20px;
+  }
+
+  .site-header--home .nav-links a {
+    padding: 8px 0;
+  }
+
+  .site-header--home .nav-links .btn {
+    margin-left: 0;
+  }
+
   .section {
     padding: 64px 0;
   }
@@ -778,8 +872,21 @@ img {
     order: 0;
   }
 
+  .playbook-grid,
   .card-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .playbook-grid,
+  .card-grid,
+  .card,
+  .card-body {
+    max-width: 100%;
+  }
+
+  .card-body {
+    padding: 20px 22px 24px;
   }
 
   .contact-layout {
@@ -797,8 +904,46 @@ img {
     font-size: 34px;
   }
 
+  .hero {
+    padding: 24px 0 48px;
+  }
+
+  .hero-inner {
+    gap: 24px;
+  }
+
+  .hero-actions {
+    margin-top: 24px;
+  }
+
+  .hero-image {
+    aspect-ratio: 4 / 3;
+    border-width: 4px;
+  }
+
+  .site-header .container,
+  .site-header--home .container {
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+
+  .nav-links,
+  .site-header--home .nav-links {
+    justify-content: flex-start;
+  }
+
+  .nav-links {
+    gap: 8px 16px;
+  }
+
+  .playbook-grid,
   .card-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .card-body {
+    padding: 20px;
   }
 
   .cta-body {
