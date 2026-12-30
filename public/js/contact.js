@@ -14,8 +14,20 @@ form.addEventListener('submit', async (event) => {
 
   const data = Object.fromEntries(new FormData(form));
 
-  data.elapsedMs = Date.now() - parseInt(loadedAt.value);
+  data.elapsedMs = Date.now() - Number(loadedAt.value);
+  const elapsedMs = Number(data.elapsedMs);
 
+  const isTooFast = !Number.isFinite(elapsedMs) || elapsedMs < 3000;
+
+  if (isTooFast) {
+    form.reset();
+    loadedAt.value = Date.now();
+    statusEl.textContent = "Thanks, we'll be in touch within one business day.";
+    statusEl.classList.add('form-status--success');
+    button.disabled = false;
+    return;
+  }
+  
   try {
     const response = await fetch('/contact', {
       method: 'POST',
@@ -29,6 +41,7 @@ form.addEventListener('submit', async (event) => {
     }
 
     form.reset();
+    loadedAt.value = Date.now();
     statusEl.textContent = "Thanks, we'll be in touch within one business day.";
     statusEl.classList.add('form-status--success');
   } catch (error) {
