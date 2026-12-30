@@ -1,5 +1,8 @@
 const form = document.getElementById('contact-form');
+const loadedAt = document.getElementById('loaded-at');
 const statusEl = document.getElementById('form-status');
+
+loadedAt.value = Date.now();
 
 form.addEventListener('submit', async (event) => {
   event.preventDefault();
@@ -10,6 +13,8 @@ form.addEventListener('submit', async (event) => {
   statusEl.className = 'form-status';
 
   const data = Object.fromEntries(new FormData(form));
+
+  data.elapsedMs = Date.now() - parseInt(loadedAt.value);
 
   try {
     const response = await fetch('/contact', {
